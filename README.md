@@ -18,7 +18,7 @@ The worker checks out the base commit twice: `ws/` is the agent's project, `ctl/
 
 ## Requirements
 
-- SonarQube Cloud on an [Enterprise plan or annual Team plan](https://www.sonarsource.com/plans-and-pricing/sonarcloud/) with Vortex enabled for the organization, and Architecture analysis with an intended architecture defined. Vortex works without one, but this sample's preflight refuses to start the agent if `get-constraints` returns nothing.
+- SonarQube Cloud on an [Enterprise plan or annual Team plan](https://www.sonarsource.com/plans-and-pricing/sonarcloud/) with Vortex enabled for the organization. Architecture analysis with an intended architecture is optional: without one, `get-constraints` returns an empty list and the agent gets no architecture guardrails.
 - The project analyzed in CI on its default branch (`ci.yml` does this) with automatic analysis off. Vortex restores analyzer context from that analysis.
 - A GitHub plan that supports environments with secrets and rulesets on your repository.
 
